@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+ 
+
+    <style>
+        /* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Header */
+h2 {
+    background-color: #007BFF;
+    color: white;
+    padding: 15px;
+    margin: 0;
+    border-radius: 5px;
+}
+
+/* Forms */
+input, button {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* Sections */
+.container {
+    width: 80%;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Event & Hall List */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: #fff;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+li button {
+    float: right;
+    background-color: #dc3545;
+}
+
+li button:hover {
+    background-color: #c82333;
+}
+
+/* Input Fields */
+input {
+    width: 90%;
+    max-width: 400px;
+    display: block;
+    margin: auto;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+}
+
+    </style>
+</head>
+<body onload="checkAdminLogin()">
+    <h2>Admin Dashboard</h2>
+    <button onclick="logoutAdmin()">Logout</button>
+
+    <div class="container">
+        <h2>Add Event</h2>
+        <input type="text" id="eventName" placeholder="Event Name" style="margin-bottom: 5px ; margin-top: 5px;">
+        <input type="text" id="eventLocation" placeholder="Location"style="margin-bottom: 5px ; ">
+        <input type="date" id="eventDate"style="margin-bottom: 5px ; ">
+        <input type="number" id="entryFee" placeholder="Entry Fee" style="margin-bottom: 5px ; ">
+        <input type="tel" id="eventPhone" placeholder="Contact Number">
+        <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <div class="container">
+        <h2>Events</h2>
+        <ul id="eventList"></ul>
+    </div>
+
+    <div class="container">
+        <h2>Add Function Hall</h2>
+        <input type="text" id="hallName" placeholder="Hall Name" style="margin-bottom: 5px ; margin-top: 5px;">
+        <input type="text" id="hallLocation" placeholder="Location"style="margin-bottom: 5px ;">
+        <input type="number" id="hallCapacity" placeholder="Capacity" style="margin-bottom: 5px ;">
+        <input type="number" id="hallCost" placeholder="Cost" style="margin-bottom: 5px ;">
+        <input type="tel" id="hallPhone" placeholder="Contact Number" style="margin-bottom: 5px ;">
+        <button onclick="addFunctionHall()">Add Function Hall</button>
+    </div>
+
+    <div class="container">
+        <h2>Function Halls</h2>
+        <ul id="hallList"></ul>
+    </div>
+
+    <script src="script1.js"></script>
+  
+    <h2>Booked Events</h2>
+    <ul id="bookedEventList"></ul>
+    
+    <h2>Booked Function Halls</h2>
+    <ul id="bookedHallList"></ul>
+
+
+    <script>
+        function checkAdminLogin() {
+            let admin = JSON.parse(localStorage.getItem("loggedInAdmin"));
+
+            if (!admin) {
+                alert("Access Denied! Admins Only.");
+                window.location.href = "admin_login.html"; // Redirect to login
+                return;
+            }
+
+            loadEvents();
+            loadFunctionHalls();
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem("loggedInAdmin");
+            alert("Logged Out Successfully!");
+            window.location.href = "index.html"; // Redirect to Home
+        }
+
+        function addEvent() {
+            let name = document.getElementById("eventName").value.trim();
+            let date = document.getElementById("eventDate").value.trim();
+            let fee = document.getElementById("entryFee").value.trim();
+
+            if (!name || !date || !fee) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            let events = JSON.parse(localStorage.getItem("events")) || [];
+            let newEvent = { id: Date.now(), name, date, fee };
+
+            events.push(newEvent);
+            localStorage.setItem("events", JSON.stringify(events));
+
+            document.getElementById("eventName").value = "";
+            document.getElementById("eventDate").value = "";
+            document.getElementById("entryFee").value = "";
+
+            loadEvents();
+        }
+
+        function loadEvents() {
+            let events = JSON.parse(localStorage.getItem("events")) || [];
+            let eventList = document.getElementById("eventList");
+            eventList.innerHTML = "";
+
+            events.forEach(event => {
+                let li = document.createElement("li");
+                li.innerHTML = `${event.name} - ${event.date} (Entry Fee: ₹${event.fee}) 
+                    <button onclick="removeEvent(${event.id})">Remove</button>`;
+                eventList.appendChild(li);
+            });
+        }
+
+        function removeEvent(eventId) {
+            let events = JSON.parse(localStorage.getItem("events")) || [];
+            let updatedEvents = events.filter(event => event.id !== eventId);
+
+            localStorage.setItem("events", JSON.stringify(updatedEvents));
+            loadEvents();
+        }
+
+        function addFunctionHall() {
+            let name = document.getElementById("hallName").value.trim();
+            let location = document.getElementById("hallLocation").value.trim();
+            let capacity = document.getElementById("hallCapacity").value.trim();
+            let cost = document.getElementById("hallCost").value.trim();
+
+            if (!name || !location || !capacity || !cost) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            let halls = JSON.parse(localStorage.getItem("halls")) || [];
+            let newHall = { id: Date.now(), name, location, capacity, cost };
+
+            halls.push(newHall);
+            localStorage.setItem("halls", JSON.stringify(halls));
+
+            document.getElementById("hallName").value = "";
+            document.getElementById("hallLocation").value = "";
+            document.getElementById("hallCapacity").value = "";
+            document.getElementById("hallCost").value = "";
+
+            loadFunctionHalls();
+        }
+
+        function loadFunctionHalls() {
+            let halls = JSON.parse(localStorage.getItem("halls")) || [];
+            let hallList = document.getElementById("hallList");
+            hallList.innerHTML = "";
+
+            halls.forEach(hall => {
+                let li = document.createElement("li");
+                li.innerHTML = `${hall.name} - ${hall.location} (Capacity: ${hall.capacity}, Cost: ₹${hall.cost}) 
+                    <button onclick="removeFunctionHall(${hall.id})">Remove</button>`;
+                hallList.appendChild(li);
+            });
+        }
+
+        function removeFunctionHall(hallId) {
+            let halls = JSON.parse(localStorage.getItem("halls")) || [];
+            let updatedHalls = halls.filter(hall => hall.id !== hallId);
+
+            localStorage.setItem("halls", JSON.stringify(updatedHalls));
+            loadFunctionHalls();
+        }
+        loadBookedDetails();
+
+
+function loadBookedDetails() {
+    // Load events and bookings
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+    let eventBookings = JSON.parse(localStorage.getItem("eventBookings")) || [];
+
+    // Count bookings per event
+    let eventBookingCount = {};
+    eventBookings.forEach(b => {
+        eventBookingCount[b.eventId] = (eventBookingCount[b.eventId] || 0) + 1;
+    });
+
+    let bookedEventList = document.getElementById("bookedEventList");
+    bookedEventList.innerHTML = "";
+
+    for (let eventId in eventBookingCount) {
+        let event = events.find(e => e.id == eventId);
+        if (event) {
+            let li = document.createElement("li");
+            li.textContent = `Event: ${event.name} on ${event.date} | People Booked: ${eventBookingCount[eventId]}`;
+            bookedEventList.appendChild(li);
+        }
+    }
+
+    if (bookedEventList.innerHTML === "") {
+        bookedEventList.innerHTML = "<li>No events booked yet.</li>";
+    }
+
+    let halls = JSON.parse(localStorage.getItem("halls")) || [];
+        let hallBookings = JSON.parse(localStorage.getItem("hallBookings")) || [];
+
+        let bookedHallList = document.getElementById("bookedHallList");
+        bookedHallList.innerHTML = "";
+
+        hallBookings.forEach(booking => {
+            let hall = halls.find(h => h.id == booking.hallId);
+            if (hall) {
+                let li = document.createElement("li");
+                li.textContent = `Hall: ${hall.name} | Booked By: ${booking.user}`;
+                bookedHallList.appendChild(li);
+            }
+        });
+
+        if (bookedHallList.innerHTML === "") {
+            bookedHallList.innerHTML = "<li>No halls booked yet.</li>";
+        }
+    }
+
+
+
+
+    </script>
+</body>
+</html>

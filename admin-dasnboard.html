@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="admin">
+        <h2>Add New Event</h2>
+        <form onsubmit="addEvent(event)">
+            <input type="text" id="eventTitle" placeholder="Event Title" required><br>
+            <input type="date" id="eventDate" required><br>
+            <button type="submit">Add Event</button>
+        </form>
+
+        <h2>Event List</h2>
+        <ul id="eventList"></ul>
+
+        <h2>Add Function Hall</h2>
+        <form onsubmit="addFunctionHall(event)">
+            <input type="text" id="hallName" placeholder="Function Hall Name" required><br>
+            <button type="submit">Add Hall</button>
+        </form>
+
+        <h2>Function Hall List</h2>
+        <ul id="hallList"></ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

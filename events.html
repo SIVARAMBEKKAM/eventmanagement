@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Our Events</h1>
+        <nav>
+            <ul>
+                <li><a href="user_dashboard.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="function-halls.html">Function Halls</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="events">
+        <ul id="eventList"></ul>
+    </section>
+    
+    <script src="script1.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", loadEvents);
+    </script>
+    
+    <footer>
+        <p>&copy; 2025 Event Management</p>
+    </footer>
+
+    <script src="script1.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", displayEvents);
+    </script>
+</body>
+</html>

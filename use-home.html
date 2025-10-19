@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="checkUserLogin()">
+    <header>
+        <h2>Welcome, <span id="username"></span>!</h2>
+        <nav>
+            <ul>
+                <li><a href="user_dashboard.html">Dashboard</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="function_halls.html">Function Halls</a></li>
+                <li><button onclick="logoutUser()">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Welcome to the User Home Page</h1>
+        <p>Explore exciting events and book function halls with ease.</p>
+    </main>
+    <h2>Available Events</h2>
+    <div id="userEventList"></div>
+    
+    <h2>Available Function Halls</h2>
+    <div id="userHallList"></div>
+    
+    <script>
+        function checkUserLogin() {
+            let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+            if (!loggedInUser) {
+                alert("You need to log in first!");
+                window.location.href = "login.html"; // Redirect to login
+                return;
+            }
+
+            document.getElementById("username").textContent = loggedInUser.name;
+        }
+
+        function logoutUser() {
+            localStorage.removeItem("loggedInUser"); // Clear session
+            alert("You have been logged out.");
+            window.location.href = "index.html"; // Redirect to main home
+        }
+    </script>
+</body>
+</html>
